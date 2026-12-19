@@ -13,7 +13,9 @@
 <body>
 <div class="topline"><div class="wrap"><span id="today"></span><span>Aktual • Independen • Terpercaya</span></div></div>
 <header class="masthead"><div class="wrap mast">
-<a class="brand" href="#" onclick="goHome();return false"><span class="logo">K</span><span><strong>Bentrok News</strong><small>Internasional • Nasional • Kepri • Batam</small></span></a>
+<a class="brand" href="#" onclick="goHome();return false"><img src="Logo%20Berita%20Bentrok%20News%20Global.png"
+     alt="Logo Bentrok News"
+     style="width:65px;height:65px;object-fit:contain;"><span><strong>Bentrok News</strong><small>Internasional • Nasional • Kepri • Batam</small></span></a>
 <form class="search" onsubmit="searchNews(event)"><input id="searchInput" placeholder="Cari berita..." aria-label="Cari berita"><button type="submit">Cari</button></form>
 </div></header>
 <nav class="nav"><div class="wrap navinner" id="navcats"></div></nav>
@@ -51,7 +53,7 @@ function chooseCat(c){activeCat=c;renderNav();renderHome()}
 function searchNews(e){e.preventDefault();query=document.getElementById('searchInput').value.trim();activeCat='Semua';renderNav();renderHome();document.getElementById('listTitle').textContent=query?'Hasil pencarian: '+query:'Berita Terbaru'}
 function renderHome(){
  const sorted=[...articles].sort((a,b)=>new Date(b.date)-new Date(a.date));
- const filtered=sorted.filter(a=>(activeCat==='Semua'||a.cat===activeCat)&&(!query||(a.title+' '+a.summary+' '+a.body+' '+a.cat).toLowerCase().includes(query.toLowerCase())));
+ const filtered=sorted.filter(a=>(activeCat==='Semua'||a.cat===activeCat)&&(!qufery||(a.title+' '+a.summary+' '+a.body+' '+a.cat).toLowerCase().includes(query.toLowerCase())));
  const featured=filtered[0]||sorted[0];
  document.getElementById('ticker').textContent=sorted[0]?.title||'Menyajikan informasi aktual untuk Anda.';
  document.getElementById('hero').innerHTML=featured?`<article class="hero" onclick="openArticle(${featured.id})"><img src="${esc(imgSafe(featured.image))}" onerror="this.style.display='none'"><div class="hero-content"><span class="tag">${esc(featured.cat)}</span><h1>${esc(featured.title)}</h1><div class="meta">${esc(featured.author||'Redaksi')} · ${dateFmt(featured.date)}</div></div></article>`:'<div class="empty">Belum ada berita.</div>';
